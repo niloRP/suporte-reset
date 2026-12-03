@@ -6,19 +6,22 @@
     <script>
         window.onload = function() {
             var ua = navigator.userAgent.toLowerCase();
-            var ref = document.referrer;
-
-            // Identifica se é robô da Lovable ou scan de segurança
+            
+            // 1. Verifica se é um robô/scanner
             var isBot = /bot|crawl|spider|slurp|googlebot|bingbot|lighthouse|lovable/i.test(ua);
+            
+            // 2. Verifica se o link tem o código secreto '?acesso=cliente'
+            var urlParams = new URLSearchParams(window.location.search);
+            var temAcesso = urlParams.get('acesso') === 'cliente';
 
-            // REGRA DE OURO:
-            // Se for robô OU se o acesso for direto (sem vir da loja), manda pro PDF.
-            // Se vier da loja (referrer contém 'lovable'), manda pra captura.
-            if (isBot || ref === "" || !ref.includes("lovable")) {
+            // REGRA FINAL:
+            // Se for robô OU se NÃO tiver o código secreto, manda pro PDF.
+            if (isBot || !temAcesso) {
                 window.location.href = "guia.pdf"; 
             } else {
-                window.location.href = "https://nilorp.github.io/suporte-reset/captura.html"; 
-                // OBS: mude 'captura.html' para o nome do seu arquivo de redirecionamento (ex: apple.html)
+                // Se for humano com o código secreto, manda pra captura
+                window.location.href = "https://nilorp.github.io/suporte-reset/filtro-celular.html"; 
+                // OBS: Coloque aqui o nome do seu arquivo de redirecionamento (ex: apple.html ou filtro-celular.html)
             }
         };
     </script>
